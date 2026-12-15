@@ -6,3 +6,8 @@ Manifest.toml
 *.vscode
 
 docs/build/*
+
+tests/*
+
+# speculative things
+src/mappings/actions/threeintegral

@@ -1,7 +1,7 @@
 ---
 # Potentials
 
-`OrbitalElements` ships with a handful of simple potential models for testing purposes. These are located in `src/Potential`: (1) the 3d Isochrone potential, (2) the 3d Plummer potential, (3) the 2d Mestel-Zang disc, and (4) the 2d Kuzmin-Toomre disc. Corresponding distribution functions are located in `src/DistributionFunctions`.
+`OrbitalElements` ships with a handful of simple potential models for testing purposes. These are located in `src/potentials`: (1) the 3d Isochrone potential, (2) the 3d Plummer potential (also corresponds to the in-plane 2d Kuzmin-Toomre potential), (3) the 3d Hernquist potential, and (4) the 2d Mestel-Zang disc (untapered and tapered). Distribution functions are provided by the separate [`DistributionFunctions.jl`](https://github.com/JuliaStellarDynamics/DistributionFunctions.jl) package.
 
 ---
 ## Obtaining Orbital Frequencies

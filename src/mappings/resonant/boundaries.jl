@@ -107,6 +107,12 @@ function Resonance(
 end
 
 frequency_extrema(res::Resonance) = res.frequency_extrema
+
+"""
+    resonance_number(res::Resonance)
+
+resonance number `(n1, n2)` of the resonance `res`.
+"""
 resonance_number(res::Resonance) = res.number
 
 ########################################################################

@@ -11,6 +11,12 @@ Most equations can be found in Fouvry, Hamilton, Rozier & Pichon (2021), Appendi
 # Isochrone structures
 #####################################
 
+"""
+    IsochronePotential
+
+Isochrone potential, ψ(r) = -GM/(bc + sqrt(bc^2 + r^2)).
+Concrete models: [`AnalyticIsochrone`](@ref), [`NumericalIsochrone`](@ref).
+"""
 abstract type IsochronePotential <: TwoIntegralCentralCorePotential end
 struct NumericalIsochrone <: IsochronePotential
     G::Float64      # Gravitational constant

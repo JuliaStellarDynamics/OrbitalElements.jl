@@ -8,6 +8,12 @@ The plummer potential definitions
 #####################################
 # Plummer structures
 #####################################
+"""
+    PlummerPotential
+
+Plummer potential, ψ(r) = -GM/sqrt(bc^2 + r^2).
+Concrete models: [`SemiAnalyticPlummer`](@ref), [`NumericalPlummer`](@ref).
+"""
 abstract type PlummerPotential <: TwoIntegralCentralCorePotential end
 struct NumericalPlummer <: PlummerPotential
     G::Float64      # Gravitational constant
@@ -37,7 +43,7 @@ end
     SemiAnalyticPlummer([, G, M, bc])
 
 This Plummer model will use the semi-analytic mappings with an anomaly 
-such that the frequency integrand [`Θ(u, a, e, ...)`](@ref) is known.
+such that the frequency integrand `Θ(w, a, e) = (dr/dw)/v_r` is known analytically.
 The frequencies are still computed through numerical integration of this integrand.
 """
 function SemiAnalyticPlummer(;G::Float64=1.,M::Float64=1.,bc::Float64=1.)

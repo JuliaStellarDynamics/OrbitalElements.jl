@@ -83,9 +83,17 @@ end
 #
 ########################################################################
 """
-the analytic expression for Theta for the isochrone profile are given in 
-Fouvry, Hamilton, Rozier, Pichon eq. (G10). It has the major advantage of 
-always being well-posed for -1<u<1
+analytic expression of Θ = (dr/dw)/v_r for the isochrone, with the Hénon anomaly
+taken in the effective radius s = sqrt(1 + (r/bc)^2) (see `radius_from_anomaly`).
+
+With dimensionless quantities, v_r^2 = 2/(sp+sa) (s-sp)(sa-s)/(s^2-1),
+dr/ds = s/sqrt(s^2-1), ds/dw = (3/2) a_s e_s (1-w^2) and
+(s-sp)(sa-s) = (a_s e_s)^2 (1-w^2)^2 (4-w^2)/4, so that
+Θ = 3s sqrt((sp+sa)/2) / sqrt(4-w^2) (in units of 1/frequency_scale).
+It is well-posed for -1 ≤ w ≤ 1.
+
+Note: the expression of Fouvry+21 eq. (G10) assumes a Hénon anomaly in r,
+not in s, and is therefore inconsistent with `radius_from_anomaly` here.
 """
 function _Θ(
     w::Float64,
@@ -96,23 +104,11 @@ function _Θ(
 )
     r = radius_from_anomaly(w, a, e, model, params)
     rp, ra = rpra_from_ae(a, e)
-    # dimensionless pericentre, apocentre, and radius
-    x, xp, xa = (r, rp, ra) ./ radial_scale(model)
     s = _s_from_r(r, model, params)
     sp, sa = _spsa_from_rpra(rp, ra, model, params)
 
-    # Analytical expression of (dr/du)(1/vr), that is always well-posed
-    return (
-        3x * sqrt(
-            (s + sp) 
-            * (s + sa) 
-            * (sp + sa)
-            / (x + xp) 
-            / (x + xa) 
-            / (4 - w^2)
-        )
-        / (sqrt(2) * frequency_scale(model))
-    )
+    # Analytical expression of (dr/dw)(1/vr), that is always well-posed
+    return 3s * sqrt((sp + sa) / 2) / sqrt(4 - w^2) / frequency_scale(model)
 end
 
 ########################################################################

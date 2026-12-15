@@ -48,6 +48,4 @@
             @test (@allocated ae_from_frequencies(Ω₁, Ω₂, numpot, params)) == 0
         end
     end
-    @testset "resonance" begin 
-    end
 end

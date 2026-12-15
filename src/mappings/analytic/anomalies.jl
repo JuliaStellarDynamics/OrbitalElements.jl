@@ -5,8 +5,6 @@
 #
 ########################################################################
 const AnalyticIsochronePlummer = Union{AnalyticIsochrone, SemiAnalyticPlummer}
-const AnalyticIsochronePlummerToomre = Union{AnalyticIsochrone, SemiAnalyticPlummer, SemiAnalyticToomre}
-const AnalyticPlummerToomre = Union{SemiAnalyticPlummer, SemiAnalyticToomre}
 
 """
     _s_from_r(r, model[, params])
@@ -15,7 +13,7 @@ effective radius.
 """
 function _s_from_r(
     r::Float64,
-    model::AnalyticIsochronePlummerToomre,
+    model::AnalyticIsochronePlummer,
     params::OrbitalParameters=OrbitalParameters()
 )
     x = r / radial_scale(model) # dimensionless radius
@@ -29,7 +27,7 @@ radius as a function of effective radius.
 """
 function _r_from_s(
     s::Float64,
-    model::AnalyticIsochronePlummerToomre,
+    model::AnalyticIsochronePlummer,
     params::OrbitalParameters=OrbitalParameters()
 )
     # Cure for unexpected effective radius (close to 1, otherwise let the sqrt throw 
@@ -49,7 +47,7 @@ derivative of radius w.r.t. effective radius.
 """
 function _r_from_s_derivative(
     s::Float64,
-    model::AnalyticIsochronePlummerToomre,
+    model::AnalyticIsochronePlummer,
     params::OrbitalParameters=OrbitalParameters()
 )
     # Cure for unexpected effective radius (close to 1, otherwise let the sqrt throw 
@@ -79,14 +77,14 @@ function _spsa_from_rpra(
 end
 
 """
-    _rpra_from_spsa(sp, sa, model::AnalyticPlummerToomre)
+    _rpra_from_spsa(sp, sa, model::SemiAnalyticPlummer)
 
 the orbit pericentre `rp` and apocentre `ra` from extremal anomalies.
 """
 function _rpra_from_spsa(
     sp::Float64,
     sa::Float64,
-    model::AnalyticPlummerToomre,
+    model::SemiAnalyticPlummer,
     params::OrbitalParameters=OrbitalParameters()
 )
     # Broadcast the anomaly over peri and apocenter (allocation-free)
@@ -125,7 +123,7 @@ function radius_from_anomaly(
     w::Float64,
     a::Float64,
     e::Float64,
-    model::AnalyticIsochronePlummerToomre,
+    model::AnalyticIsochronePlummer,
     params::OrbitalParameters=OrbitalParameters()
 )::Float64
     a_eff, e_eff = _effective_ae_from_ae(a, e, model, params)
@@ -137,7 +135,7 @@ function radius_from_anomaly_derivative(
     w::Float64,
     a::Float64,
     e::Float64,
-    model::AnalyticIsochronePlummerToomre,
+    model::AnalyticIsochronePlummer,
     params::OrbitalParameters=OrbitalParameters()
 )::Float64
     a_eff, e_eff = _effective_ae_from_ae(a, e, model, params)

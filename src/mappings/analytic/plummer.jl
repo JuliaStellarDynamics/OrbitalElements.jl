@@ -89,11 +89,11 @@ end
 #
 ########################################################################
 """
-the analytic expression for Theta for the Plummer profile are given in 
-Tep et al. 2022 eq. (F9). It has the major advantage of 
-always being well-posed for -1<u<1
+analytic expression of Θ = (dr/dw)/v_r for plummer, with the Hénon anomaly
+taken in the effective radius s = sqrt(1 + (r/bc)^2) (see `radius_from_anomaly`).
 
-@QUESTION: is `w` hard-coded as Hénon's anomaly here ?
+For the Plummer profile, expressions are given in Tep et al. 2022 eq. (F9). 
+It has the major advantage of always being well-posed for -1<w<1.
 """
 function _Θ(
     w::Float64,
