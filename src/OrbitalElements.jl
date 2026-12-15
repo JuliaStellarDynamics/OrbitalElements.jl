@@ -14,12 +14,12 @@ using SpecialFunctions          # potentials/distributions
 # Potentials
 #####
 # potentials structures
-export Potential, CentralPotential, TwoIntegralCentralCorePotential, CentralCuspPotential
+export Potential, TwoIntegralCentralPotential
+export TwoIntegralCentralCorePotential, TwoIntegralCentralCuspPotential
 export IsochronePotential, AnalyticIsochrone, NumericalIsochrone
 export PlummerPotential, NumericalPlummer, SemiAnalyticPlummer
 export HernquistPotential, NumericalHernquist
 export MestelPotential, TaperedMestel
-export ToomrePotential, NumericalToomre, SemiAnalyticToomre
 export KuzminKutuzovPotential, AnalyticKuzminKutuzov
 # potential functions
 export ψ, dψ, d2ψ
@@ -69,10 +69,6 @@ export actions_resonance_line, actions_resonance_line!
 
 # methods
 export OrbitalParameters
-
-#####
-# Distributions
-#####
 
 #####################################
 # Includes

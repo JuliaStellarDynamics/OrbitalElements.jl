@@ -6,6 +6,13 @@ The Kuzmin-Kutuzov potential definitions
 #####################################
 # Kuzmin-Kutuzov structures
 #####################################
+"""
+    KuzminKutuzovPotential
+
+Kuzmin-Kutuzov (axisymmetric, flattened) potential, expressed in spheroidal 
+coordinates (λ, ν) with scale parameters `a` and `c`.
+Concrete model: [`AnalyticKuzminKutuzov`](@ref).
+"""
 abstract type KuzminKutuzovPotential <: ThreeIntegralCentralCorePotential end
 
 struct AnalyticKuzminKutuzov <: KuzminKutuzovPotential
@@ -96,7 +103,7 @@ function d2ψ(R::Float64,z::Float64,model::KuzminKutuzovPotential)
 end
 
 #####################################
-# Scales for Plummer
+# Scales for Kuzmin-Kutuzov
 #####################################
 function frequency_scale(model::KuzminKutuzovPotential)
     #@IMPROVE: check this is correct?

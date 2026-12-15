@@ -105,7 +105,7 @@ function _derivatives_ae(
     # Numerical derivative points
     # @IMPROVE: For now patched with the parameter rc, but the semimajor axes should be 
     # adimensional
-    tola, tole = params.TOLA,_eccentricity_tolerance(a/params.rc, params.TOLECC)
+    tola, tole = params.TOLA, _eccentricity_tolerance(a/params.rc, params.TOLECC)
     ap, da, ep, de = _derivatives_points_ae(a, e, params.da, params.de, tola, tole)
     
     floc = fun(a, e) # Both derivatives

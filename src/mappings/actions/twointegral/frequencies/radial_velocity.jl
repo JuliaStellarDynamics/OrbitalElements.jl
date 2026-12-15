@@ -93,7 +93,8 @@ end
 
 cured inverse radial velocity, _Θ(w) = (dr/dw)/v_rad, at anomaly `w` on orbit `(a,e)`.
 
-@IMPROVE: right now, Hénon anomaly is hard-coded.
+@IMPROVE: right now, Hénon anomaly is hard-coded (except for AnalyticIsochrone and 
+SemiAnalyticPlummer, for which it is redefined using specific anomaly).
 @IMPROVE: the expansion is trying both Taylor expansion and if fails, extrapolation with 
 particular care need at boundary switch. Fix it to use only one.
 @IMPROVE: find a better name

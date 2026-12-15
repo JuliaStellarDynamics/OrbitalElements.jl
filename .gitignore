@@ -7,10 +7,7 @@ Manifest.toml
 
 docs/build/*
 
-tests/
-tests/*.eps
-tests/*.png
-tests/*.h5
+tests/*
 
 # speculative things
 src/mappings/actions/threeintegral
