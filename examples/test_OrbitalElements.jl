@@ -1,8 +1,20 @@
 ########################################
-# Installing the necessary libraries
+# Setting up the environment
 ########################################
 using Pkg
-Pkg.add(["Plots","LaTeXStrings"])
+if isfile(joinpath(@__DIR__, "Project.toml"))
+    # Cloned repository: examples environment, with the local OrbitalElements
+    # (see [sources] in examples/Project.toml)
+    Pkg.activate(@__DIR__)
+    VERSION < v"1.11" && Pkg.develop(path=joinpath(@__DIR__, "..")) # [sources] needs Julia ≥ 1.11
+    Pkg.instantiate()
+else
+    # Standalone file (e.g. downloaded with wget): dedicated shared environment
+    # (~/.julia/environments/OrbitalElementsExamples), OrbitalElements from GitHub
+    Pkg.activate("OrbitalElementsExamples"; shared=true)
+    Pkg.add(url="https://github.com/JuliaStellarDynamics/OrbitalElements.jl.git")
+    Pkg.add(["Plots", "LaTeXStrings"])
+end
 
 ########################################
 # Importing the necessary libraries

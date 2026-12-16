@@ -62,7 +62,7 @@ function radius_from_anomaly(
     w::Float64,
     a::Float64,
     e::Float64,
-    model::Potential,
+    model::CentralPotential,
     params::OrbitalParameters=OrbitalParameters()
 )::Float64
     return a * (1 + e * _henonf(w))
@@ -80,7 +80,7 @@ function radius_from_anomaly_derivative(
     w::Float64,
     a::Float64,
     e::Float64,
-    model::Potential,
+    model::CentralPotential,
     params::OrbitalParameters=OrbitalParameters()
 )::Float64
     return a * e * _henondf(w)

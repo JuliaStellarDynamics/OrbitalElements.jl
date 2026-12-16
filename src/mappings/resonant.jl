@@ -107,7 +107,7 @@ function rescaled_ϖ(
     ω̃::Number,
     n1::Int64,
     n2::Int64,
-    model::Potential,
+    model::CentralPotential,
     params::OrbitalParameters=OrbitalParameters()
 )
     ωmin, ωmax = frequency_extrema(n1, n2, model, params)

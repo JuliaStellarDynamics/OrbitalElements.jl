@@ -13,7 +13,7 @@ The Hernquist potential definitions
 Hernquist potential, ψ(r) = -GM/(bc + r).
 Concrete model: [`NumericalHernquist`](@ref).
 """
-abstract type HernquistPotential <: TwoIntegralCentralCuspPotential end
+abstract type HernquistPotential <: CentralCuspPotential end
 struct NumericalHernquist <: HernquistPotential
     G::Float64      # Gravitational constant
     M::Float64      # Total mass

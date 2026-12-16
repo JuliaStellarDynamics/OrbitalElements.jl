@@ -1,6 +1,3 @@
-# Does not test :
-#   - Kuzmin-Kutuzov potential
-
 ########################################################################
 # Expected values for the default parameters (G = M = bc = 1, R0 = V0 = 1)
 # For each function, pairs radius => expected value.

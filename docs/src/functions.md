@@ -3,9 +3,9 @@
 ## Abstract types
 ```@docs
 Potential
-TwoIntegralCentralPotential
-TwoIntegralCentralCorePotential
-TwoIntegralCentralCuspPotential
+CentralPotential
+CentralCorePotential
+CentralCuspPotential
 ```
 
 ## Models
@@ -20,8 +20,6 @@ HernquistPotential
 NumericalHernquist
 MestelPotential
 TaperedMestel
-KuzminKutuzovPotential
-AnalyticKuzminKutuzov
 ```
 
 ## Potential and derivatives

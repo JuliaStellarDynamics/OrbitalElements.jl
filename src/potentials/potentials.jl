@@ -7,108 +7,91 @@ Abstract type for the considered potential
 abstract type Potential end
 
 """
-Abstract type for potentials that depend only on r (spherically symmetric or perfectly flat)
+Abstract type for central potential, i.e. depending only on the radius r
+(spherically symmetric 3d potential or razor-thin 2d disc).
 """
-abstract type TwoIntegralPotential <: Potential end
-
-"""
-Abstract type for potentials that depend on r,z (flattened)
-"""
-abstract type ThreeIntegralPotential <: Potential end
-
-"""
-Abstract type for central potential
-"""
-abstract type TwoIntegralCentralPotential <: TwoIntegralPotential end
-abstract type ThreeIntegralCentralPotential <: ThreeIntegralPotential end
+abstract type CentralPotential <: Potential end
 
 """
 Abstract type for central potential with finite value in the center
 """
-abstract type TwoIntegralCentralCorePotential <: TwoIntegralCentralPotential end
-abstract type ThreeIntegralCentralCorePotential <: ThreeIntegralCentralPotential end
+abstract type CentralCorePotential <: CentralPotential end
 
 """
 Abstract type for central potential with infinite value in the center
 """
-abstract type TwoIntegralCentralCuspPotential <: TwoIntegralCentralPotential end
-abstract type ThreeIntegralCentralCuspPotential <: ThreeIntegralCentralPotential end
+abstract type CentralCuspPotential <: CentralPotential end
 
 #####################################
 # Generic functions (not methods)
 #####################################
 """
-    ψ(r, model::Potential)
+    ψ(r, model::CentralPotential)
 
 Potential value for central potential `model` at radius `r`.
 """
-function ψ(r::Number, model::TwoIntegralPotential)
+function ψ(r::Number, model::CentralPotential)
     # ... [model specific implementation] ...
 end
 
 """
-    dψ(r, model::Potential)
+    dψ(r, model::CentralPotential)
 
 Potential derivative value for central potential `model` at radius `r`.
 """
-function dψ(r::Number, model::TwoIntegralPotential)
+function dψ(r::Number, model::CentralPotential)
     # ... [model specific implementation] ...
 end
 
 """
-    d2ψ(r, model::Potential)
+    d2ψ(r, model::CentralPotential)
 
 Potential second derivative for central potential `model` at radius `r`.
 """
-function d2ψ(r::Number, model::TwoIntegralPotential)
+function d2ψ(r::Number, model::CentralPotential)
     # ... [model specific implementation] ...
 end
 
 """
-    frequency_scale(model::Potential)
+    frequency_scale(model::CentralPotential)
 
 Frequency scale associated to the potential `model`.
 """
-function frequency_scale(model::TwoIntegralPotential)
+function frequency_scale(model::CentralPotential)
     # ... [model specific implementation] ...
 end
 
 """
-    energy_scale(model::Potential)
+    energy_scale(model::CentralPotential)
 
 Energy scale associated to the potential `model`.
 """
-function energy_scale(model::TwoIntegralPotential)
+function energy_scale(model::CentralPotential)
     # ... [model specific implementation] ...
 end
 
 """
-    momentum_scale(model::Potential)
+    momentum_scale(model::CentralPotential)
 
 Angular momentum scale associated to the potential `model`.
 """
-function momentum_scale(model::TwoIntegralPotential)
+function momentum_scale(model::CentralPotential)
     # ... [model specific implementation] ...
 end
 
 """
-    radial_scale(model::Potential)
+    radial_scale(model::CentralPotential)
 
 Radial scale associated to the potential `model`.
 """
-function radial_scale(model::TwoIntegralPotential)
+function radial_scale(model::CentralPotential)
     # ... [model specific implementation] ...
 end
 
 #####################################
 # Include potentials
 #####################################
-
-# two integral potentials
 include("isochrone.jl")
 include("plummer.jl")
 include("hernquist.jl")
 include("mestelzang.jl")
-
-# three integral potentials
-include("kuzminkutuzov.jl")

@@ -26,8 +26,8 @@ jobs:
       fail-fast: false
       matrix:
         version:
-          - '1.10' # Minimum supported version (LTS), see [compat] in Project.toml
-          - '1' # Latest stable 1.x release
+          - 'lts'   # long-term support release: the compat baseline (1.10)
+          - '1'     # latest stable 1.x release
         os:
           - ubuntu-latest
         arch:

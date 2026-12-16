@@ -11,7 +11,7 @@
 """
 Mestel potential structure
 """
-struct MestelPotential <: TwoIntegralCentralCuspPotential 
+struct MestelPotential <: CentralCuspPotential 
     R0::Float64
     V0::Float64
 end
@@ -93,7 +93,7 @@ end
 """
 Tapered Mestel potential structure
 """
-struct TaperedMestel <: TwoIntegralCentralCorePotential 
+struct TaperedMestel <: CentralCorePotential 
     R0::Float64
     V0::Float64
     ε0::Float64

@@ -5,6 +5,7 @@ using Documenter
 using OrbitalElements
 
 # Use the readme as the installation page
+# docs/src/installation.md is generated here (and ignored by git): edit README.md instead
 # Open  readme page
 readme = open(dirname(@__FILE__) * "/../README.md") do io
       read(io, String)
@@ -32,4 +33,8 @@ makedocs(sitename = "OrbitalElements.jl",
                ],
          format = Documenter.HTML(prettyurls=false))
 
-deploydocs(repo="github.com/JuliaStellarDynamics/OrbitalElements.jl")
+# push_preview: pull requests get a preview at previews/PR<number>, removed when the pull
+# request is closed or merged (see .github/workflows/docpreviewcleanup.yml)
+deploydocs(repo="github.com/JuliaStellarDynamics/OrbitalElements.jl",
+           devbranch="main",
+           push_preview=true)

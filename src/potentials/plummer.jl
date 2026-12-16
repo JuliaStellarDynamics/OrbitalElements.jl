@@ -14,7 +14,7 @@ The plummer potential definitions
 Plummer potential, ψ(r) = -GM/sqrt(bc^2 + r^2).
 Concrete models: [`SemiAnalyticPlummer`](@ref), [`NumericalPlummer`](@ref).
 """
-abstract type PlummerPotential <: TwoIntegralCentralCorePotential end
+abstract type PlummerPotential <: CentralCorePotential end
 struct NumericalPlummer <: PlummerPotential
     G::Float64      # Gravitational constant
     M::Float64      # Total mass

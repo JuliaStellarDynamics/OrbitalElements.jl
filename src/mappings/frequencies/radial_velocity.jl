@@ -11,7 +11,11 @@ the effective potential.
 
 @IMPROVE: not safe close to L=0 and r=0.
 """
-function _ψeff(r::Float64, L::Float64, model::TwoIntegralPotential)::Float64
+function _ψeff(
+    r::Float64,
+    L::Float64,
+    model::CentralPotential
+)::Float64
     if L == 0.
         return ψ(r, model)
     end
@@ -26,7 +30,11 @@ the derivative of the effective potential.
 
 @IMPROVE: not safe close to L=0 and r=0.
 """
-function _dψeffdr(r::Float64, L::Float64, model::TwoIntegralPotential)::Float64
+function _dψeffdr(
+    r::Float64,
+    L::Float64,
+    model::CentralPotential
+)::Float64
     if L == 0. # Not good, just prevents errors (r=0 implies L=0)
         return dψ(r, model)
     end
@@ -41,7 +49,11 @@ the second derivative of the effective potential.
 
 @IMPROVE: not safe close to L=0 and r=0.
 """
-function _d2ψeffdr2(r::Float64, L::Float64, model::TwoIntegralPotential)::Float64
+function _d2ψeffdr2(
+    r::Float64,
+    L::Float64,
+    model::CentralPotential
+)::Float64
     if L == 0. # Not good, just prevents errors (r=0 implies L=0)
         return d2ψ(r, model)
     end
@@ -65,7 +77,7 @@ function radial_velocity(
     w::Float64,
     a::Float64,
     e::Float64,
-    model::TwoIntegralPotential,
+    model::CentralPotential,
     params::OrbitalParameters=OrbitalParameters()
 )::Float64
 
@@ -103,7 +115,7 @@ function _Θ(
     w::Float64,
     a::Float64,
     e::Float64,
-    model::TwoIntegralPotential,
+    model::CentralPotential,
     params::OrbitalParameters=OrbitalParameters()
 )::Float64
 
@@ -141,7 +153,7 @@ function _Θedge(
     w::Float64,
     a::Float64,
     e::Float64,
-    model::TwoIntegralPotential,
+    model::CentralPotential,
     params::OrbitalParameters=OrbitalParameters()
 )::Float64
 
@@ -210,7 +222,7 @@ the anomaly `w` for a given orbit.
 - `w::Float64`: Anomaly.
 - `a::Float64`: Semi-major axis.
 - `e::Float64`: Eccentricity.
-- `model::Potential`: Stellar potential model.
+- `model::CentralPotential`: Stellar potential model.
 - `params::OrbitalParameters`: Orbital parameters.
 - `L::Float64=0.0`: Angular momentum (optional).
 - `Ω1::Float64=0.0`: Radial frequency (optional).
@@ -223,7 +235,7 @@ function angles_gradient(
     w::Float64,
     a::Float64,
     e::Float64,
-    model::TwoIntegralPotential,
+    model::CentralPotential,
     params::OrbitalParameters=OrbitalParameters();
     L::Float64=0.0,
     Ω1::Float64=0.0,
@@ -266,7 +278,7 @@ function _Θ_derivatives_ae(
     w::Float64,
     a::Float64,
     e::Float64,
-    model::TwoIntegralPotential,
+    model::CentralPotential,
     params::OrbitalParameters=OrbitalParameters()
 )::Tuple{Float64,Float64}
 

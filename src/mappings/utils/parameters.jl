@@ -18,8 +18,36 @@ const DEFAULT_ITERMAX= 100
 
 
 """
-    Parameter structure for orbital computations
+    OrbitalParameters
 
+Parameters of the numerical orbital computations (integrations, edge handling, numerical
+derivatives and backward mappings). Create it with the keyword constructor
+`OrbitalParameters(; kwargs...)`, where every field has a default value.
+
+# Fields
+- `rc::Float64 = 1.0`: radial scale of the system. Typically `radial_scale(model)`, to
+  adapt the tolerances and searches below to the potential `model`.
+- `rmin::Float64 = 0.0`, `rmax::Float64 = Inf`: range of radii considered. It bounds the
+  frequencies of the resonance variables and the searches of the backward mappings.
+- `EDGE::Float64 = 0.01`: anomaly distance to the pericentre and apocentre (`w = ±1`)
+  under which the orbit integrands are interpolated.
+- `TOLECC::Float64 = 0.01`: eccentricity tolerance. Within it of `e = 0` and `e = 1`,
+  the mappings are interpolated.
+- `TOLA::Float64 = 0.1`: semi-major axis tolerance. Under it (close to `a = 0`), the
+  mappings are interpolated. Not rescaled by `rc`.
+- `NINT::Int64 = 32`: number of integration steps for orbit-averaged quantities
+  (frequencies, actions).
+- `da::Float64 = 1e-5`, `de::Float64 = 1e-5`: steps of the numerical derivatives in
+  semi-major axis and eccentricity.
+- `ITERMAX::Int64 = 100`: maximal number of Newton-Raphson iterations of the backward
+  mappings (e.g., frequencies or `(E,L)` to `(a,e)`).
+- `invε::Float64 = 1e-12`: required accuracy of the backward mappings.
+
+# Example
+```julia
+model = NumericalIsochrone()
+params = OrbitalParameters(rc=radial_scale(model), NINT=64)
+```
 """
 struct OrbitalParameters
 
@@ -42,10 +70,10 @@ struct OrbitalParameters
 end
 
 """
-    OrbitalParameters([,rmin,rmax,EDGE,TOLECC,TOLA,NINT,da,de,ITERMAX,invε])
+    OrbitalParameters(; rc, rmin, rmax, EDGE, TOLECC, TOLA, NINT, da, de, ITERMAX, invε)
 
-creates an OrbitalParameters structure with the defined values
-(which all have a default value)
+creates an [`OrbitalParameters`](@ref) structure. Every keyword argument is optional:
+see [`OrbitalParameters`](@ref) for their meaning and default values.
 """
 function OrbitalParameters(;
     rc::Float64=DEFAULT_RC,
